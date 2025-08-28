@@ -3,14 +3,13 @@
  * @Autor: warren xu
  * @Date: 2025-08-21 15:50:13
  * @LastEditors: warren xu
- * @LastEditTime: 2025-08-26 13:54:06
+ * @LastEditTime: 2025-08-28 10:19:56
  */
-#include "Simulator/inc/simulator_if.h"
+#include "simulator_if.h"
 #include "image/images.h"
 #include "base/inc/xui_base.h"
 #include "base/inc/xui_text.h"
 #include "base/inc/xui_front.h"
-#include "example/inc/main_ui.h"
 
 static const uint32_t full_front_ex_12x12_unicodes[] = {
     0x4f4e,/*"低"*/
@@ -54,51 +53,42 @@ static struct xui_front_ex FULL_FRONT_EX_12X12 = {
 
 void test(void){
     
-    // static struct xui dev;
+    static struct xui dev;
     struct xui_hw hw_if={
         .clear = simulator_if_clear_screen,
         .flush = simulator_if_flush_screen,
         .paint_pixel = simulator_if_paint_pixel,
     };
-    main_ui_init(&hw_if);
-    main_ui_fresh_battery(50);
-    main_ui_fresh_light(true);
-    main_ui_fresh_grind(true);
-    main_ui_fresh_arrow(true);
-    main_ui_fresh_voltage(3.3);
-    main_ui_fresh_torque(2);
-    main_ui_fresh_process(50);
-    main_ui_fresh_low_battery();
-    // xui_base_init(&dev, 128, 32, &hw_if);
-    // xui_front_full_ex_bind(&XUI_FRONT_12X12, &FULL_FRONT_EX_12X12);
+    xui_base_init(&dev, 128, 32, &hw_if);
+    xui_front_full_ex_bind(&XUI_FRONT_12X12, &FULL_FRONT_EX_12X12);
 
-    // struct xui_point start = {
-    //     .x = 0,
-    //     .y = 0,
-    // };
-    // struct xui_point end = {
-    //     .x = 13,
-    //     .y = 7,
-    // };
+    struct xui_point start = {
+        .x = 0,
+        .y = 0,
+    };
+    struct xui_point end = {
+        .x = 13,
+        .y = 7,
+    };
     
-    // uint8_t image[] = {0x00,0x38,0x44,0x44,0x7C,0x44,0x44,0x44,0x00,0x00,0x00,0x00};
-    // struct xui_bitmap bitmap ={
-    //     .size.width = 6,
-    //     .size.height = 12,
-    //     .buf = image,
-    // };
-    // xui_base_set_mask(&dev, &start, &end);
-    // // xui_base_draw_bitmap(&dev,&start,&bitmap);
-    // start.x = 0;
-    // start.y = 8;
-    // end.x = 128;
-    // end.y = 20;
-    // xui_base_set_mask(&dev, &start, &end);
+    uint8_t image[] = {0x00,0x38,0x44,0x44,0x7C,0x44,0x44,0x44,0x00,0x00,0x00,0x00};
+    struct xui_bitmap bitmap ={
+        .size.width = 6,
+        .size.height = 12,
+        .buf = image,
+    };
+    xui_base_set_mask(&dev, &start, &end);
+    // xui_base_draw_bitmap(&dev,&start,&bitmap);
+    start.x = 0;
+    start.y = 8;
+    end.x = 128;
+    end.y = 20;
+    xui_base_set_mask(&dev, &start, &end);
     
-    // // xui_base_draw_bitmap(&dev,&start,&bitmap);
-    // xui_text_write_inverse(&dev, &start, &XUI_FRONT_12X12, "电流:%dabc ",123);
-    // start.x = 64;
-    // // xui_text_write(&dev, &start, &XUI_FRONT_12X8, "WarrenXu");
+    // xui_base_draw_bitmap(&dev,&start,&bitmap);
+    xui_text_print_inverse(&dev, &start, &XUI_FRONT_12X12, "电压:%dabc ",123);
+    start.x = 64;
+    // xui_text_print(&dev, &start, &XUI_FRONT_12X8, "WarrenXu");
     while(simulator_is_active()){
         simulator_ticks_prolog();
     }
