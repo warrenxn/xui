@@ -15,7 +15,7 @@ extern "C"
 //= Macro definition.                                                   =//
 //=======================================================================//
 #define SIMULATOR_DEFAULT_SCREEN_WIDTH  (128)
-#define SIMULATOR_DEFAULT_SCREEN_HEIGHT (32)
+#define SIMULATOR_DEFAULT_SCREEN_HEIGHT (64)
 #define SIMULATOR_DEFAULT_PIXEL_SCALE   (2)
 #define SIMULATOR_BACKGROUND_COLOR      (0x000000)
 #define SIMULATOR_FOREGROUND_COLOR      (0xFFFFFF)

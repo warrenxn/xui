@@ -107,7 +107,7 @@ void _xui_text_write(const struct xui* device, const struct xui_point* start, co
     }
 }
 
-void _xui_text_write_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, char *str, bool is_inverse, bool is_flush){
+void _xui_text_write_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, const char *str, bool is_inverse, bool is_flush){
     if (device && start && front && str) {
         int max_width = device->mask.end.x - device->mask.start.x;
         if (device->mask.start.x < start->x) {
@@ -148,7 +148,7 @@ void _xui_text_write_wrap(const struct xui* device, const struct xui_point* star
     }
 }
 
-void _xui_text_print(const struct xui* device, const struct xui_point* start, const struct xui_front* front, bool is_inverse, bool is_flush, char *fmt, ...){
+void _xui_text_print(const struct xui* device, const struct xui_point* start, const struct xui_front* front, bool is_inverse, bool is_flush, const char *fmt, ...){
     va_list varglist;
 	va_start(varglist,fmt);
     char str[XUI_TEXT_WRITE_MAX_LEN] = {0};
@@ -157,7 +157,7 @@ void _xui_text_print(const struct xui* device, const struct xui_point* start, co
     _xui_text_write(device,start,front,str,is_inverse,is_flush);
 }
 
-void _xui_text_print_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, bool is_inverse, bool is_flush, char *fmt, ...){
+void _xui_text_print_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, bool is_inverse, bool is_flush, const char *fmt, ...){
     va_list varglist;
     va_start(varglist,fmt);
     char str[XUI_TEXT_WRITE_MAX_LEN] = {0};
@@ -166,18 +166,18 @@ void _xui_text_print_wrap(const struct xui* device, const struct xui_point* star
     _xui_text_write_wrap(device,start,front,str,is_inverse,is_flush);
 }
 
-inline void xui_text_print(const struct xui* device, const struct xui_point* start, const struct xui_front* front, char *fmt, ...){
+inline void xui_text_print(const struct xui* device, const struct xui_point* start, const struct xui_front* front, const char *fmt, ...){
     _xui_text_print(device,start,front,false,true,fmt);
 }
 
-inline void xui_text_print_inverse(const struct xui* device, const struct xui_point* start, const struct xui_front* front, char *fmt, ...){
+inline void xui_text_print_inverse(const struct xui* device, const struct xui_point* start, const struct xui_front* front, const char *fmt, ...){
     _xui_text_print(device,start,front,false,true,fmt);
 }
 
-inline void xui_text_print_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, char *fmt, ...){
+inline void xui_text_print_wrap(const struct xui* device, const struct xui_point* start, const struct xui_front* front, const char *fmt, ...){
     _xui_text_print_wrap(device,start,front,false,true,fmt);
 }
 
-inline void xui_text_print_wrap_inverse(const struct xui* device, const struct xui_point* start, const struct xui_front* front, char *fmt, ...){
+inline void xui_text_print_wrap_inverse(const struct xui* device, const struct xui_point* start, const struct xui_front* front, const char *fmt, ...){
     _xui_text_print_wrap(device,start,front,false,true,fmt);
 }

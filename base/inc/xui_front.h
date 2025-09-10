@@ -7,6 +7,11 @@
  */
 #ifndef __XUI_FRONT_H__
 #define __XUI_FRONT_H__
+
+#ifdef __cplusplus 
+extern "C" {
+#endif
+
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -38,5 +43,9 @@ extern struct xui_front XUI_FRONT_12X12;
 
 bool xui_front_half_ex_bind(struct xui_front* front, const struct xui_front_ex* front_ex);
 bool xui_front_full_ex_bind(struct xui_front* front, const struct xui_front_ex* front_ex);
+
+#ifdef __cplusplus 
+}
+#endif
 
 #endif

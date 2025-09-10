@@ -3,13 +3,16 @@
  * @Autor: warren xu
  * @Date: 2025-08-21 15:50:13
  * @LastEditors: warren xu
- * @LastEditTime: 2025-08-28 10:19:56
+ * @LastEditTime: 2025-09-10 17:40:53
  */
 #include "simulator_if.h"
 #include "image/images.h"
 #include "base/inc/xui_base.h"
 #include "base/inc/xui_text.h"
 #include "base/inc/xui_front.h"
+
+#include "widget/inc/xui_widget.h"
+#include "widget/inc/xui_processbar.h"
 
 static const uint32_t full_front_ex_12x12_unicodes[] = {
     0x4f4e,/*"低"*/
@@ -59,37 +62,39 @@ void test(void){
         .flush = simulator_if_flush_screen,
         .paint_pixel = simulator_if_paint_pixel,
     };
-    xui_base_init(&dev, 128, 32, &hw_if);
+    xui_base_init(&dev, 128, 64, &hw_if);
     xui_front_full_ex_bind(&XUI_FRONT_12X12, &FULL_FRONT_EX_12X12);
+    
+    static struct xui_widget widget;
+    struct xui_rect_area area = {
+        .start.x = 0,
+        .start.y = 0,
+        .end.x = 128,
+        .end.y = 64,
+    };
+    xui_widget_creat(&widget, "widget", &area, &dev);
 
-    struct xui_point start = {
-        .x = 0,
-        .y = 0,
-    };
-    struct xui_point end = {
-        .x = 13,
-        .y = 7,
-    };
-    
-    uint8_t image[] = {0x00,0x38,0x44,0x44,0x7C,0x44,0x44,0x44,0x00,0x00,0x00,0x00};
-    struct xui_bitmap bitmap ={
-        .size.width = 6,
-        .size.height = 12,
-        .buf = image,
-    };
-    xui_base_set_mask(&dev, &start, &end);
-    // xui_base_draw_bitmap(&dev,&start,&bitmap);
-    start.x = 0;
-    start.y = 8;
-    end.x = 128;
-    end.y = 20;
-    xui_base_set_mask(&dev, &start, &end);
-    
-    // xui_base_draw_bitmap(&dev,&start,&bitmap);
-    xui_text_print_inverse(&dev, &start, &XUI_FRONT_12X12, "电压:%dabc ",123);
-    start.x = 64;
-    // xui_text_print(&dev, &start, &XUI_FRONT_12X8, "WarrenXu");
+    static struct xui_processbar processbar;
+    area.start.y = 50;
+    xui_processbar_creat(&processbar, "processbar", &area, &dev);
+
+    xui_obj_add_child(&xui_widget_obj(&widget), &xui_processbar_obj(&processbar));
+    int p = 0;
+    int add = 1;;
     while(simulator_is_active()){
         simulator_ticks_prolog();
+        if(simulator_if_rtc_update()){
+            int tick = 1;
+            p += add;
+            if (p > 100){
+                add = -1;
+            }
+            if (p < 0){
+                add = 1;
+            }
+            xui_processbar_set(&processbar,p);
+            _xui_obj_update(&xui_widget_obj(&widget), XUI_OBJ_EVENT_TYPE_REFRESH, &tick);
+        }
+
     }
 }

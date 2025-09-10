@@ -1,3 +1,23 @@
 {
-    "cmake.sourceDirectory": "C:/Users/warren/Desktop/xui/xui/example/simulator"
+    "cmake.sourceDirectory": "C:/Users/warren/Desktop/xui/xui/example/simulator",
+    "files.associations": {
+        "*.h": "c",
+        "type_traits": "c",
+        "array": "c",
+        "functional": "c",
+        "istream": "c",
+        "ostream": "c",
+        "tuple": "c",
+        "utility": "c",
+        "typeinfo": "c",
+        "deque": "c",
+        "string_view": "c",
+        "fstream": "c",
+        "sstream": "c",
+        "streambuf": "c",
+        "string": "c",
+        "unordered_map": "c",
+        "initializer_list": "c",
+        "vector": "c"
+    }
 }

@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-08-21 13:25:14
  * @LastEditors: warren xu
- * @LastEditTime: 2025-08-28 09:26:15
+ * @LastEditTime: 2025-09-09 15:01:14
  */
 #include "base/inc/xui_base.h"
 #include <string.h>
@@ -22,7 +22,21 @@ static uint8_t xui_bitmap_get_pixel(const struct xui_bitmap* bit_map, uint32_t x
     return bit;
 }
 
+bool xui_base_rect_area_legal(const struct xui_rect_area* area){
+    if (!area){
+        return false;
+    }
+    if ((area->end.x-area->start.x)<=0){
+        return false;
+    }
+    if((area->end.y-area->start.y)<=0){
+        return false;
+    }
+    return true;
+}
+
 bool xui_base_init(struct xui* device, uint32_t width, uint32_t height, const struct xui_hw* hw){
+    bool ret = false;
     if (device && hw){
         memset(device, 0, sizeof(struct xui));
         device->size.width = width;
@@ -34,8 +48,11 @@ bool xui_base_init(struct xui* device, uint32_t width, uint32_t height, const st
         if (device->hw.clear){
             device->hw.clear();
         }
+        ret = true;
     }
+    return ret;
 }
+
 void xui_base_clear(struct xui* device){
     if (device){
         if (device->hw.clear){

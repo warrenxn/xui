@@ -29,7 +29,7 @@ link_directories(${SDL_LIB})
 # Demo source files.
 
 # SimpleGUI library source.
-file(GLOB_RECURSE GUI_LIB_SRC_LIST "../../base/src/*.c")
+file(GLOB_RECURSE GUI_LIB_SRC_LIST "../../base/src/*.c" "../../widget/src/*.c")
 # Static GUI library.
 add_library(xui STATIC ${GUI_LIB_SRC_LIST})
 # SimpleGUI demo source.
