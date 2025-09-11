@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-08-29 15:36:59
  * @LastEditors: warren xu
- * @LastEditTime: 2025-09-10 17:16:14
+ * @LastEditTime: 2025-09-11 09:22:24
  */
 #include "widget/inc/xui_obj.h"
 
@@ -53,6 +53,8 @@ bool xui_obj_delet_child(struct xui_obj* obj, struct xui_obj* child_obj){
         if (child_obj->parent == obj){
             child_obj->parent = NULL;
             list_del(&child_obj->child_node);
+            ret = true;
+            obj->status.is_dirty = true;
         }
     }
     return ret;
@@ -65,9 +67,27 @@ void xui_obj_hw_flush(struct xui_obj* obj){
     xui_base_flush(obj->dev);
 }
 
+void _xui_obj_clear(struct xui_obj* obj){
+    if (!obj){
+        return;
+    }
+    struct xui_point start = {
+        .x = 0,
+        .y = 0,
+    };
+    struct xui_point end = {0};
+    end.x = obj->area.end.x-obj->area.start.x;
+    end.y = obj->area.end.y-obj->area.start.y;
+    _xui_obj_fill_rect(obj, &start, &end, 0);
+}
+
 void _xui_obj_preview(struct xui_obj* obj){
     if (!obj){
         return;
+    }
+    if (obj->status.is_dirty){
+        _xui_obj_clear(obj);
+        obj->status.is_dirty = false;
     }
     if (obj->api.preview){
         obj->api.preview(obj);

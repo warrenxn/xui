@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-08-21 15:50:13
  * @LastEditors: warren xu
- * @LastEditTime: 2025-09-10 17:40:53
+ * @LastEditTime: 2025-09-11 09:56:57
  */
 #include "simulator_if.h"
 #include "image/images.h"
@@ -66,17 +66,14 @@ void test(void){
     xui_front_full_ex_bind(&XUI_FRONT_12X12, &FULL_FRONT_EX_12X12);
     
     static struct xui_widget widget;
-    struct xui_rect_area area = {
-        .start.x = 0,
-        .start.y = 0,
-        .end.x = 128,
-        .end.y = 64,
+    struct xui_point start = {
+        .x = 0,
+        .y = 32,
     };
-    xui_widget_creat(&widget, "widget", &area, &dev);
-
+    xui_widget_creat(&widget, "widget", &start, 128, 64, &dev);
+    start.y = 23;
     static struct xui_processbar processbar;
-    area.start.y = 50;
-    xui_processbar_creat(&processbar, "processbar", &area, &dev);
+    xui_processbar_creat(&processbar, "processbar", &start, 128, 10, &dev);
 
     xui_obj_add_child(&xui_widget_obj(&widget), &xui_processbar_obj(&processbar));
     int p = 0;
@@ -88,6 +85,7 @@ void test(void){
             p += add;
             if (p > 100){
                 add = -1;
+                xui_obj_delet_child(&xui_widget_obj(&widget), &xui_processbar_obj(&processbar));
             }
             if (p < 0){
                 add = 1;

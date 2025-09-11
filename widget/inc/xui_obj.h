@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-08-28 10:49:31
  * @LastEditors: warren xu
- * @LastEditTime: 2025-09-10 16:45:20
+ * @LastEditTime: 2025-09-11 09:59:49
  */
 #ifndef __XUI_OBJ_H__
 #define __XUI_OBJ_H__
@@ -66,6 +66,9 @@ struct xui_obj{
     struct xui_obj_api api;
     struct xui_obj* focus;
 
+    struct{
+        bool is_dirty    : 1;
+    }status;
     struct xui_obj_attr attr;
     struct xui_point ab_zero;           //real zero position
     struct xui_rect_area area;          //relative parent zero position
@@ -87,6 +90,7 @@ struct xui_obj{
 bool xui_obj_add_child(struct xui_obj* obj, struct xui_obj* child_obj);
 bool xui_obj_delet_child(struct xui_obj* obj, struct xui_obj* child_obj);
 void xui_obj_hw_flush(struct xui_obj* obj);
+void _xui_obj_clear(struct xui_obj* obj);
 
 void _xui_obj_init(struct xui_obj* obj, const struct xui_obj_api* api, const struct xui_obj_attr* attr, const struct xui_rect_area* area, const struct xui_front* front, struct xui* device);
 

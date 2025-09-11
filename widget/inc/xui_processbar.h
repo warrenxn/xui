@@ -21,7 +21,7 @@ struct xui_processbar{
 
 #define xui_processbar_obj(processbar)              ((processbar)->obj)
 
-bool xui_processbar_creat(struct xui_processbar* processbar, const char* title, const struct xui_rect_area* area, struct xui* device);
+bool xui_processbar_creat(struct xui_processbar* processbar, const char* title, const struct xui_point* start, uint32_t width, uint32_t height, struct xui* device);
 void xui_processbar_set(struct xui_processbar* processbar, uint8_t percent);
 
 #ifdef __cplusplus 
