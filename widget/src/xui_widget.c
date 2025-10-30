@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-09-10 09:23:52
  * @LastEditors: warren xu
- * @LastEditTime: 2025-09-11 09:36:52
+ * @LastEditTime: 2025-09-24 17:54:07
  */
 #include "widget/inc/xui_widget.h"
 
@@ -12,13 +12,12 @@ static void preview(struct xui_obj* obj){
         return;
     }
     if (XUI_OBJ_TYPE_WIDGET == xui_obj_id(obj)){
-        struct list_head* item;
-        list_for_each(item, &xui_obj_childlist(obj)){
-            struct xui_obj* child =  obj_entry(item,struct xui_obj,child_node);
-            if ((XUI_OBJ_TYPE_LABEL == xui_obj_id(child))
-            ||(XUI_OBJ_TYPE_TEXTBOX == xui_obj_id(child))
-            ||(XUI_OBJ_TYPE_PRPOCESSBAR == xui_obj_id(child))){
-                _xui_obj_preview(child);
+        struct xui_obj* item;
+        list_for_each_entry(item, &xui_obj_childlist(obj), entry){
+            if ((XUI_OBJ_TYPE_LABEL == xui_obj_id(item))
+            ||(XUI_OBJ_TYPE_TEXTBOX == xui_obj_id(item))
+            ||(XUI_OBJ_TYPE_PRPOCESSBAR == xui_obj_id(item))){
+                _xui_obj_preview(item);
             }
         }
     }

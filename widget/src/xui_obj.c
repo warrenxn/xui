@@ -12,8 +12,8 @@ void _xui_obj_init(struct xui_obj* obj, const struct xui_obj_api* api, const str
     obj->parent = NULL;
     obj->children.next = &obj->children;
     obj->children.prev = &obj->children;
-    obj->child_node.next = &obj->child_node;
-    obj->child_node.prev = &obj->child_node;
+    obj->entry.next = &obj->entry;
+    obj->entry.prev = &obj->entry;
     obj->front = front;
     obj->dev = device;
     if (api){
@@ -41,7 +41,7 @@ bool xui_obj_add_child(struct xui_obj* obj, struct xui_obj* child_obj){
         child_obj->ab_zero.x = obj->ab_zero.x + obj->area.start.x;
         child_obj->ab_zero.y = obj->ab_zero.y + obj->area.start.y;
         child_obj->parent = obj;
-        list_add(&child_obj->child_node,&obj->children);
+        list_add(&child_obj->entry,&obj->children);
         ret = true;
     }
     return ret;
@@ -52,7 +52,7 @@ bool xui_obj_delet_child(struct xui_obj* obj, struct xui_obj* child_obj){
     if (obj && child_obj){
         if (child_obj->parent == obj){
             child_obj->parent = NULL;
-            list_del(&child_obj->child_node);
+            list_del(&child_obj->entry);
             ret = true;
             obj->status.is_dirty = true;
         }
@@ -124,8 +124,8 @@ static struct xui_obj* _xui_obj_find_legal_focus(struct xui_obj* focus_obj, bool
         return NULL;
     }
     if (is_next){
-        if (focus_obj->child_node.next != &focus_obj->parent->children){
-            struct xui_obj* next = obj_entry(&focus_obj->child_node.next,struct xui_obj, child_node);
+        if (focus_obj->entry.next != &focus_obj->parent->children){
+            struct xui_obj* next = obj_entry(&focus_obj->entry.next,struct xui_obj, entry);
             if (!next->api.focus){
                 return _xui_obj_find_legal_focus(next, is_next);
             }
@@ -133,8 +133,8 @@ static struct xui_obj* _xui_obj_find_legal_focus(struct xui_obj* focus_obj, bool
             return focus_obj;
         }
     }else{
-        if (focus_obj->child_node.prev != &focus_obj->parent->children){
-            struct xui_obj* prev = obj_entry(&focus_obj->child_node.prev,struct xui_obj, child_node);
+        if (focus_obj->entry.prev != &focus_obj->parent->children){
+            struct xui_obj* prev = obj_entry(&focus_obj->entry.prev,struct xui_obj, entry);
             if (!prev->api.focus){
                 return _xui_obj_find_legal_focus(prev, is_next);
             }
@@ -150,7 +150,7 @@ void _xui_obj_move_focus(struct xui_obj* obj, bool is_next){
     }
     if (!obj->focus){
         if(!list_empty(&obj->children)){
-            obj->focus = obj_entry(&obj->children,struct xui_obj, child_node);
+            obj->focus = obj_entry(&obj->children,struct xui_obj, entry);
         }
     }else{
         _xui_obj_find_legal_focus(obj->focus, is_next);

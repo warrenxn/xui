@@ -3,7 +3,7 @@
  * @Autor: warren xu
  * @Date: 2025-08-28 10:49:31
  * @LastEditors: warren xu
- * @LastEditTime: 2025-09-11 09:59:49
+ * @LastEditTime: 2025-09-24 17:55:35
  */
 #ifndef __XUI_OBJ_H__
 #define __XUI_OBJ_H__
@@ -62,7 +62,7 @@ struct xui_obj{
 
     struct xui_obj* parent;
     struct list_head children;
-    struct list_head child_node;         //parent of children list item
+    struct list_head entry;         //parent of children list item
     struct xui_obj_api api;
     struct xui_obj* focus;
 
@@ -80,7 +80,7 @@ struct xui_obj{
 #define XUI_UNUSED(x)                           (void)(x)
 #define xui_obj_parent(obj)                     ((obj)->parent)
 #define xui_obj_childlist(obj)                  ((obj)->children)
-#define xui_obj_childnode(obj)                  ((obj)->child_node)
+#define xui_obj_entry(obj)                      ((obj)->entry)
 #define xui_obj_id(obj)                         ((obj)->type_id)
 #define xui_obj_set_id(obj, id)                 ((obj)->type_id = id)
 

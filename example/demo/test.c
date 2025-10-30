@@ -62,7 +62,7 @@ void test(void){
         .flush = simulator_if_flush_screen,
         .paint_pixel = simulator_if_paint_pixel,
     };
-    xui_base_init(&dev, 128, 64, &hw_if);
+    xui_base_init(&dev, 128, 32, &hw_if);
     xui_front_full_ex_bind(&XUI_FRONT_12X12, &FULL_FRONT_EX_12X12);
     
     static struct xui_widget widget;
@@ -70,7 +70,7 @@ void test(void){
         .x = 0,
         .y = 32,
     };
-    xui_widget_creat(&widget, "widget", &start, 128, 64, &dev);
+    xui_widget_creat(&widget, "widget", &start, 128, 32, &dev);
     start.y = 23;
     static struct xui_processbar processbar;
     xui_processbar_creat(&processbar, "processbar", &start, 128, 10, &dev);
